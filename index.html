@@ -32,14 +32,14 @@ section{padding:92px 0}h2{font-size:clamp(38px,4vw,60px);margin:18px 0 26px;max-
 <article><div class="num">02 &nbsp; / &nbsp; LOCATE 2D</div><h3>Find the antenna</h3><p>On a suspect panel, LOCATE 2D compares signals across the array to identify one element with gain or phase drift.</p></article>
 <article><div class="num">03 &nbsp; / &nbsp; Recovery control</div><h3>Verify the correction</h3><p>The controller applies an approved adjustment and checks fresh measurements. If the drift score remains high, it restores the previous settings.</p></article>
 </div></div></section>
-<section class="night" id="lab"><div class="w duo"><div><div class="eyebrow">Interactive lab &nbsp; / &nbsp; Simulated signals</div><h2>Choose an array.<br>Trace a fault.</h2><p>Replay recorded runs of SDDE and LOCATE 2D. Watch the controller correct drift, reject a bad adjustment or leave a healthy array unchanged.</p>
+<section class="night" id="lab"><div class="w duo"><div><div class="eyebrow">Interactive lab &nbsp; / &nbsp; Simulated signals</div><h2>Choose an array.<br>Trace a fault.</h2><p>Run SDDE and LOCATE 2D in your browser. Test any element with fresh simulated pilots, or explore how satellite motion shifts the received frequency.</p>
 <div class="choices" id="geometry"><button>2 × 2</button><button aria-pressed="true">4 × 4</button><button>4 × 8</button><button>8 × 8</button></div>
-<a class="button" id="openlab" href="lab.html?size=4x4">Open recovery lab ↗</a>
+<a class="button" id="openlab" href="lab.html?size=4x4">Run live lab ↗</a>
 <p class="note" id="coverage"></p></div>
 <div class="glass"><div class="caption"><span id="arrname"></span><span>SDDE + LOCATE 2D</span></div><div id="panel"></div><div class="caption"><span id="incident"></span><span id="score"></span></div></div></div></section>
 <section id="satellite"><div class="w"><div class="eyebrow">Applications</div><h2>From cell sites to satellite links</h2>
 <div id="markets" class="choices"><button>5G-Advanced</button><button aria-pressed="true">Satellite &amp; NTN</button><button>UAV systems</button><button>6G research</button></div>
-<div class="duo market"><div><h3 id="marketTitle"></h3><p id="marketText"></p><div class="refs"><a href="#integration" id="scope">Plan an integration ↓</a><a href="https://doi.org/10.5281/zenodo.25159554" id="study">Measured satellite study ↗</a></div></div><div><div class="num" id="readiness"></div><p id="next"></p></div></div></div></section>
+<div class="duo market"><div><h3 id="marketTitle"></h3><p id="marketText"></p><div class="refs"><a href="#integration" id="scope">Plan an integration ↓</a><a href="https://doi.org/10.5281/zenodo.25159554" id="study">Measured satellite study ↗</a><a id="leo" href="lab.html?scenario=satellite">Run satellite simulation ↗</a></div></div><div><div class="num" id="readiness"></div><p id="next"></p></div></div></div></section>
 <section id="integration" class="tint"><div class="w"><div class="eyebrow">Integration planner</div><h2>What can your receiver support?</h2><p class="intro">Select the hardware and interfaces you can access. Generate a technical brief for your engineering team.</p>
 <div class="duo work"><div class="fields">
 <label>Deployment<select id="system"><option>5G-Advanced site</option><option>Satellite ground terminal</option><option>Onboard satellite receiver</option><option>UAV or ground station</option><option>6G research testbed</option></select></label>
@@ -102,11 +102,11 @@ el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjec
 }
 document.querySelector('.fields').oninput=assess;
 choice('geometry',i=>{
-let [r,c,k,v]=[[2, 2, 1, 6.24], [4, 4, 6, 6.21], [4, 8, 15, 6.07], [8, 8, 31, 6.08]][i],n=r*c;
-put('arrname',r+' × '+c+'  /  '+n+' elements');put('incident','Drift on element '+(k+1));put('score','Peak score '+v);
+let [r,c,k]=[[2,2,1],[4,4,6],[4,8,15],[8,8,31]][i],n=r*c;
+put('arrname',r+' × '+c+'  /  '+n+' elements');put('incident','Example fault · element '+(k+1));put('score','Selectable in lab');
 el('panel').style.gridTemplateColumns='repeat('+c+',1fr)';el('panel').style.maxWidth=(c===2?200:c===4?312:380)+'px';el('panel').innerHTML=Array.from({length:n},(_,j)=>'<i class="'+(j===k?'hot':'')+'"></i>').join('');
-el('openlab').href='lab.html?size='+r+'x'+c;el('arraySize').selectedIndex=i;assess();
-put('coverage',(i===1?'All 16 fault positions':'Three sample fault positions')+' available. Each measurement uses 96 simulated reports. Hardware tests are pending.')
+el('openlab').href='lab.html?size='+r+'x'+c;el('leo').href=el('openlab').href+'&scenario=satellite';el('arraySize').selectedIndex=i;assess();
+put('coverage','All '+n+' elements available. Each window uses 96 simulated reports. The first run downloads Python and NumPy.')
 },Math.max(0,['2x2','4x4','4x8','8x8'].indexOf(new URLSearchParams(location.search).get('size')||'4x4')));
-choice('markets',i=>{cases[i].forEach((t,j)=>put(['marketTitle','marketText','readiness','next'][j],t));el('study').hidden=i!==1;el('system').selectedIndex=[0,1,3,4][i];assess()},1);
+choice('markets',i=>{cases[i].forEach((t,j)=>put(['marketTitle','marketText','readiness','next'][j],t));el('study').hidden=el('leo').hidden=i!==1;el('system').selectedIndex=[0,1,3,4][i];assess()},1);
 </script></body></html>
