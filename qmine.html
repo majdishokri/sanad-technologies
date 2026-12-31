@@ -19,11 +19,11 @@ section{padding:46px 0;border-top:1px solid #28415a;margin-top:42px}.stats{margi
 details{margin-top:20px;color:#bfd1e4}summary{cursor:pointer;color:white}footer{padding-bottom:44px;border-top:1px solid #28415a;border-bottom:0}
 @media(max-width:800px){.intro{grid-template-columns:1fr;gap:26px;margin-top:30px}.chapters{grid-template-columns:1fr;gap:10px}nav img{width:120px}.stats{grid-template-columns:1fr;gap:12px}.stats p{display:flex;align-items:center;justify-content:space-between}section{margin-top:28px;padding:32px 0}}
 </style></head><body>
-<nav><a href="./"><img src="assets/sanad.webp" width="640" height="213" alt="SANAD"></a><a href="./">← Back to AI-RAN</a></nav>
+<nav><a href="./"><img src="assets/sanad.webp" width="640" height="213" alt="SANAD"></a><a href="research.html">Wireless research</a><a href="./">← Back to AI-RAN</a></nav>
 <main><div class="intro"><div><div class="tag">Semantic search / 335M parameters</div><h1>Qmine</h1>
 <p>Find the right passage even when the wording differs. Qmine ranks English documents by how closely their meaning matches a question.</p>
-<div class="links"><a class="cta" href="#run">Run the model ↓</a><a href="#results">See results</a></div></div>
-<div><video controls playsinline preload="metadata" poster="assets/qmine.webp" src="qmine.mp4" aria-label="Qmine applications simulation with on-screen text"></video><div class="watch"><span>40 seconds · Silent walkthrough</span><a download href="qmine.mp4">Download MP4 ↓</a></div></div></div>
+<div class="links"><a class="cta" href="#run">Run in a notebook ↓</a><a href="#results">See results</a></div></div>
+<div><video controls playsinline preload="metadata" poster="assets/qmine.webp" src="qmine.mp4" aria-label="Qmine applications simulation with on-screen text"></video><div class="watch"><span>40 seconds · Scripted search examples</span><a download href="qmine.mp4">Download MP4 ↓</a></div></div></div>
 <div class="chapters">
 <button data-start="8"><span class="tag">▶ 00:08</span>Scientific literature<small>Find a cold-weather battery study using a question about battery life.</small></button>
 <button data-start="16"><span class="tag">▶ 00:16</span>Telecom operations<small>Locate the pre-calibration checklist for a Massive MIMO panel.</small></button>
@@ -35,7 +35,7 @@ details{margin-top:20px;color:#bfd1e4}summary{cursor:pointer;color:white}footer{
 <p>00:16 · An engineer asks what to check before recalibrating a panel. The sample checklist calls for confirming the element map and saving the baseline.</p>
 <p>00:24 · A question about expense receipts leads to a sample hotel policy. The excerpt goes to a separate answer model.</p>
 <p>00:32 · The final frame reports the SciFact test results below. The three search scenes are scripted examples. No live model outputs or customer documents appear in them.</p></details>
-<section id="results"><div class="tag">MTEB / SciFact retrieval</div><h2>First of 277 entries in the December 28 snapshot</h2>
+<section id="results"><div class="tag">MTEB / SciFact retrieval</div><h2>First of 277 entries on December 28, 2026</h2>
 <p>Qmine was fine-tuned on SciFact training data and evaluated on the test split. MTEB merged the submitted results in PR #888. The ranking is a December 2026 snapshot. Performance on telecom and enterprise documents requires separate testing.</p>
 <div class="stats"><p><b>0.87284</b>nDCG@10</p><p><b>93.52%</b>Recall@10</p><p><b>0.857735</b>MRR@10</p></div>
 <div class="links"><a href="https://github.com/embeddings-benchmark/results/pull/888">Merged results ↗</a><a href="https://leaderboard.mteb.org/tasks/SciFact">Current leaderboard ↗</a></div></section>

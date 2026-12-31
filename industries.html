@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireless applications | SANAD Technologies</title><meta name="description" content="Explore Massive MIMO, non-terrestrial networks, UAVs, smart cities and future 6G testbeds.">
+<link rel="canonical" href="https://sanadtech.dpdns.org/industries.html"><meta name="theme-color" content="#030c1c">
+<meta property="og:title" content="Wireless applications | SANAD"><meta property="og:description" content="Explore Massive MIMO, non-terrestrial networks, UAVs, smart cities and future 6G testbeds."><meta property="og:image" content="https://sanadtech.dpdns.org/assets/orbit.webp">
+<link rel="stylesheet" href="sanad.css"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><div class="bar"><nav class="w" aria-label="Main"><a class="brand" href="./"><img src="assets/sanad.webp" alt="SANAD" width="640" height="213"></a><button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu ☰</button>
+<div class="links" id="navigation">
+<details><summary>Products</summary><div><a href="./#technology">Self-healing AI-RAN</a><a href="./#sdde">SDDE estimation</a><a href="./#locate">LOCATE 2D</a><a href="qmine.html">Qmine semantic search</a></div></details>
+<details><summary>Industries</summary><div><a href="industries.html#mimo">Telecom &amp; Massive MIMO</a><a href="industries.html#satellite">Satellite &amp; NTN</a><a href="industries.html#uav">UAV &amp; robotics</a><a href="industries.html#cities">Smart cities</a><a href="industries.html#sixg">6G research</a></div></details>
+<a href="lab.html">Live lab</a><a href="research.html">Research</a><a href="company.html">Company</a><a lang="ar" href="ar.html">العربية</a><a class="button" href="pilot.html">Request a pilot →</a></div></nav></div>
+<main id="main"><section class="night" id="mimo"><div class="w duo">
+<div><div class="eyebrow">5G-Advanced / Massive MIMO</div>
+<h1>Find one drifting element in a busy cell</h1>
+<p>At a crowded stadium, a drop in throughput could come from traffic or a drifting antenna. With per-element measurements, operators can check a suspect panel before sending a technician.</p>
+<p>In the 8 × 8 simulation, choose one of 64 elements, inject drift and check whether SANAD identifies it. Compare the peak drift score before and after correction.</p>
+<div class="actions"><a class="button" href="lab.html?size=8x8">Try the 64-element demo →</a><a href="pilot.html?system=5&amp;size=8x8" id="planMimo">Plan a site trial ↓</a></div>
+<p class="note" style="margin-top:18px">The demo simulates a receiver array. A 64T64R radio needs separate validation of its RF chains, element mapping and calibration controls.</p></div>
+<img src="assets/tower.webp" width="1600" height="901" loading="lazy" alt="Cell tower with a panel antenna overlooking a city at night">
+</div></section>
+<section class="night" id="lab"><div class="w duo"><div><div class="eyebrow">Interactive lab &nbsp; / &nbsp; Simulated signals</div><h2>Choose an array.<br>Trace a fault.</h2><p>Run SDDE and LOCATE 2D in your browser. Test any element with fresh simulated pilots, or explore how satellite motion shifts the received frequency.</p>
+<div class="choices" id="geometry"><button>2 × 2</button><button aria-pressed="true">4 × 4</button><button>4 × 8</button><button>8 × 8</button></div>
+<a class="button" id="openlab" href="lab.html?size=4x4">Run live lab ↗</a>
+<p class="note" id="coverage"></p></div>
+<div class="glass"><div class="caption"><span id="arrname"></span><span>SDDE + LOCATE 2D</span></div><div id="panel"></div><div class="caption"><span id="incident"></span><span id="score"></span></div></div></div></section>
+<section id="satellite"><div class="w"><div class="eyebrow">Applications</div><h2>From cell sites to satellite links</h2>
+<a class="orbit" href="assets/orbit.webp" aria-label="View full-size satellite banner"><img src="assets/orbit.webp" alt="SANAD Antenna Intelligence — satellites in orbit above Earth, NVIDIA Inception Program" width="1536" height="384" loading="lazy"></a>
+<div id="markets" class="choices"><button>5G-Advanced</button><button aria-pressed="true">Satellite &amp; NTN</button><button>UAV systems</button><button>6G research</button></div>
+<div class="duo market" aria-live="polite"><div><h3 id="marketTitle"></h3><p id="marketText"></p><div class="refs"><a href="#starlink" id="filmLink">Watch the 40s film ↓</a><a href="pilot.html?system=1" id="scope">Plan an integration →</a><a href="https://doi.org/10.5281/zenodo.25159554" id="study">Measured satellite study ↗</a><a id="leo" href="lab.html?scenario=satellite">Run satellite simulation ↗</a></div></div><div><div class="num" id="readiness"></div><p id="next"></p></div></div></div></section>
+<section id="starlink"><div class="w duo"><div><div class="eyebrow">Recorded satellite pass &nbsp; / &nbsp; 40 seconds</div><h2>Inside a Starlink radio signal</h2><p class="intro">How accurately can SDDE predict the parts of a signal it hasn’t seen? See how it performs on 50 milliseconds of radio data recorded by the UT Austin Radionavigation Laboratory.</p>
+<p class="note">On this pass, SDDE-F beat RKHS-L by 0.30 dB on the wideband pilot test. Flat least squares performed best on narrowband edge pilots. The study tested prediction accuracy. Antenna recovery runs separately in the simulator.</p>
+<div class="actions"><a class="button" href="lab.html?scenario=satellite">Try the Doppler simulation ↗</a><a href="https://doi.org/10.5281/zenodo.25159554">Read the study ↗</a></div></div>
+<div><video aria-label="Inside a Starlink radio signal, recorded pilot prediction study" controls playsinline preload="none" poster="starlink.jpg" src="starlink-sdde.mp4"><a href="starlink-sdde.mp4">Open the video</a></video><div class="refs" style="justify-content:center;color:#bad8ff"><a href="starlink-sdde.mp4">Open full-size video ↗</a></div></div></div></section><section id="cities"><div class="w duo"><div><div class="eyebrow">Smart cities</div><h2>Check the link behind a roadside sensor</h2></div><div><p>For a proposed smart mobility pilot, pair a roadside receiver with a known reference signal. Compare packet loss and localization errors during traffic peaks before permitting any calibration change.</p><div class="refs"><a href="pilot.html?system=6">Plan a smart city trial →</a></div></div></div></section><section id="contact"><div class="w signature"><div><div class="eyebrow">Operator pilots</div><h2>Start with one radio.</h2><p>Tell us which measurements your team can access. We’ll scope a lab test and agree on recovery criteria before any network change.</p></div><div class="actions"><a class="button" href="pilot.html">Request a pilot →</a><a class="outline" href="mailto:majdi@sanadtech.dpdns.org?subject=SANAD%20technical%20demo%20request&amp;body=Please%20suggest%20a%20time%20for%20a%20technical%20demo.%0AOrganization%3A%20%0ATime%20zone%3A%20">Request a demo ↗</a></div></div></section></main><footer class="w"><span>© 2026 SANAD Technologies</span><a href="mailto:majdi@sanadtech.dpdns.org">majdi@sanadtech.dpdns.org</a><a href="qmine.html">Qmine</a><a href="company.html#privacy">Privacy</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('navigation'),mobile=matchMedia('(max-width:960px)');
+function closeNav(){menu.hidden=!mobile.matches;menu.setAttribute('aria-expanded','false');menu.textContent='Menu ☰';nav.querySelectorAll('details').forEach(x=>x.open=false)}
+closeNav();mobile.addEventListener('change',closeNav);
+menu.onclick=()=>{if(menu.getAttribute('aria-expanded')==='true')closeNav();else{menu.setAttribute('aria-expanded','true');menu.textContent='Close ×'}};
+document.addEventListener('click',e=>{if(!e.target.closest('.bar')||e.target.closest('.links a'))closeNav();else if(e.target.matches('summary'))nav.querySelectorAll('details').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){let d=nav.querySelector('details[open]');if(d){d.open=false;d.querySelector('summary').focus()}else if(menu.getAttribute('aria-expanded')==='true'){closeNav();menu.focus()}}});
+document.querySelector('.bar').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))closeNav()});
+
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t;
+const cases=[
+['Mobile network operators','Identify drift on a suspect panel and check whether a remote adjustment can resolve it before dispatching a technician.','Ready for operator integration','Start with one radio model. Compare recovery time, repeat faults and site visits with the existing maintenance process.'],
+['Satellite operators and terminal manufacturers','Evaluate low Earth orbit links on the ground first. SDDE can estimate a changing channel from compatible pilots. LOCATE 2D requires measurements from individual elements of a rectangular array.','Receiver validation required','Pilot prediction on one measured Starlink pass produced mixed results. The next step is to replay multiple passes with Doppler compensation and compare prediction error and latency. Onboard deployment requires separate qualification.'],
+['Drone fleets and ground stations','Investigate link degradation during movement by replaying synchronized pilot measurements and flight telemetry.','Flight testing pending','Begin on a bench with recorded traces. Measure packet loss and recovery across speeds before planning controlled flight tests.'],
+['Larger arrays for future 6G networks','Study how changes in antenna count and mobility affect the ability to distinguish channel variation from hardware drift.','Research programme','Seek an Abu Dhabi testbed partner to evaluate localization accuracy, false corrections and processing time under realistic mobility.']];
+function choice(id,fn,initial){let list=[...el(id).children];list.forEach((b,i)=>b.onclick=()=>{list.forEach(n=>n.setAttribute('aria-pressed',n===b));fn(i)});list[initial].click()}
+const industries=['mobile','satellite','uav','sixg'];
+function pick(i){
+ cases[i].forEach((t,j)=>put(['marketTitle','marketText','readiness','next'][j],t));
+ el('filmLink').hidden=el('study').hidden=el('leo').hidden=i!==1;
+ el('scope').href='pilot.html?system='+[0,1,3,4][i];
+}
+choice('markets',pick,1);
+function marketLink(){let i=industries.indexOf(location.hash.slice(1));if(i>=0){el('markets').children[i].click();el('satellite').scrollIntoView()}}
+window.addEventListener('hashchange',marketLink);marketLink();
+
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42e040c07f6840c89b082e1c31e4d6a0"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

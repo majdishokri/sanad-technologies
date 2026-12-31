@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request a pilot | SANAD Technologies</title><meta name="description" content="Build an operator pilot brief and check the data needed for a SANAD integration.">
+<link rel="canonical" href="https://sanadtech.dpdns.org/pilot.html"><meta name="theme-color" content="#030c1c">
+<meta property="og:title" content="Request a pilot | SANAD"><meta property="og:description" content="Build an operator pilot brief and check the data needed for a SANAD integration."><meta property="og:image" content="https://sanadtech.dpdns.org/assets/orbit.webp">
+<link rel="stylesheet" href="sanad.css"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><div class="bar"><nav class="w" aria-label="Main"><a class="brand" href="./"><img src="assets/sanad.webp" alt="SANAD" width="640" height="213"></a><button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu ☰</button>
+<div class="links" id="navigation">
+<details><summary>Products</summary><div><a href="./#technology">Self-healing AI-RAN</a><a href="./#sdde">SDDE estimation</a><a href="./#locate">LOCATE 2D</a><a href="qmine.html">Qmine semantic search</a></div></details>
+<details><summary>Industries</summary><div><a href="industries.html#mimo">Telecom &amp; Massive MIMO</a><a href="industries.html#satellite">Satellite &amp; NTN</a><a href="industries.html#uav">UAV &amp; robotics</a><a href="industries.html#cities">Smart cities</a><a href="industries.html#sixg">6G research</a></div></details>
+<a href="lab.html">Live lab</a><a href="research.html">Research</a><a href="company.html">Company</a><a lang="ar" href="ar.html">العربية</a><a class="button" href="pilot.html">Request a pilot →</a></div></nav></div>
+<main id="main"><section id="integration" class="tint"><div class="w"><div class="eyebrow">Integration planner</div><h1>Request a pilot</h1><p class="intro">Choose your deployment and share a short technical brief by email. Unsure about the hardware? <a href="mailto:majdi@sanadtech.dpdns.org?subject=SANAD%20pilot%20request">Contact the founder directly ↗</a></p>
+<div class="duo work"><div class="fields">
+<label>Deployment<select id="system"><option>5G-Advanced site</option><option>Satellite ground terminal</option><option>Onboard satellite receiver</option><option>UAV or ground station</option><option>6G research testbed</option><option>Massive MIMO cell site</option><option>Smart city receiver</option><option selected disabled value="">Choose a deployment</option></select></label>
+<label>Array geometry<select id="arraySize"><option>2 × 2</option><option selected>4 × 4</option><option>4 × 8</option><option>8 × 8</option><option>Other or unknown</option></select></label>
+<label>Radio model or antenna dimensions (optional)<input maxlength="85" id="model" placeholder="Model, panel width × height or dish diameter"></label>
+<label>Available measurements<select id="access"><option>Unknown or summary KPIs only</option><option>Pilot samples only</option><option>Per-element covariance only</option><option>Per-element pilots and covariance</option></select></label>
+<label><input type="checkbox" id="control"> Operator-approved calibration and rollback access</label></div>
+<div class="brief" aria-live="polite"><div class="eyebrow">Preliminary assessment</div><h3 id="route"></h3><p id="advice"></p><p class="note" id="pilot"></p><div class="actions"><a class="button" id="discuss">Draft pilot email ↗</a><button id="save">Save brief ↓</button></div><p class="note">Draft pilot email opens the brief in your email app. Review and send it to majdi@sanadtech.dpdns.org.</p></div></div>
+<p class="note">This assessment uses your selections. Hardware compatibility requires a lab test. Your inputs stay in your browser until you choose to share them.</p>
+<div class="grid"><article><h3>Integration services</h3><p>Connect one radio model, map its measurements and agree on correction limits and rollback tests.</p></article><article><h3>Receiver licensing</h3><p>Annual software licenses cover eligible receivers across sites. Terms depend on array size and deployment scale.</p></article><article><h3>OEM partnerships</h3><p>Equipment manufacturers can discuss embedded deployment and royalties per enabled unit.</p></article></div></div></section></main><footer class="w"><span>© 2026 SANAD Technologies</span><a href="mailto:majdi@sanadtech.dpdns.org">majdi@sanadtech.dpdns.org</a><a href="qmine.html">Qmine</a><a href="company.html#privacy">Privacy</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('navigation'),mobile=matchMedia('(max-width:960px)');
+function closeNav(){menu.hidden=!mobile.matches;menu.setAttribute('aria-expanded','false');menu.textContent='Menu ☰';nav.querySelectorAll('details').forEach(x=>x.open=false)}
+closeNav();mobile.addEventListener('change',closeNav);
+menu.onclick=()=>{if(menu.getAttribute('aria-expanded')==='true')closeNav();else{menu.setAttribute('aria-expanded','true');menu.textContent='Close ×'}};
+document.addEventListener('click',e=>{if(!e.target.closest('.bar')||e.target.closest('.links a'))closeNav();else if(e.target.matches('summary'))nav.querySelectorAll('details').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){let d=nav.querySelector('details[open]');if(d){d.open=false;d.querySelector('summary').focus()}else if(menu.getAttribute('aria-expanded')==='true'){closeNav();menu.focus()}}});
+document.querySelector('.bar').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))closeNav()});
+
+const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t;
+function assess(){
+let sys=el('system').selectedIndex,idx=el('arraySize').selectedIndex,a=el('access').selectedIndex,c=el('control').checked;
+el('save').disabled=sys===7;el('discuss').hidden=sys===7;
+if(sys===7){put('route','Choose your deployment');put('advice','Select a deployment to see which measurements and controls your team should check.');put('pilot','');return}
+let route=idx===4?'Review antenna geometry':!a?'Confirm measurement access':a===1?'Channel estimation study':a===2||!c?'Read-only diagnostics':'Controlled recovery trial';
+let advice=idx===4?'Provide the element map, spacing and orientation. A single dish cannot be treated as a rectangular array.':!a?'Request pilot samples or per-element covariance from the vendor. Summary performance counters cannot identify a drifting element.':a===1?'Confirm pilot timing and frequency layout for SDDE. For localization, check whether the samples preserve separate element channels.':a===2?'Test LOCATE 2D on time-ordered array covariance reports. Add pilot samples to evaluate SDDE.':!c?'Evaluate channel estimation and fault localization without writing to the radio. Obtain calibration permission before attempting recovery.':'Start in a lab with known drift and healthy controls. Require rollback on a failed correction and verify the result on fresh measurements.';
+put('route',route);put('advice',advice);
+put('pilot',['Compare results against historical incidents on one radio model.','Use recorded passes with timestamps and Doppler compensation. Validate the terminal on the ground.','Use a ground-based payload emulator first. Review onboard power, latency and command restrictions.','Replay representative flight traces before any controlled trial.','Define a research waveform and mobility profile with a testbed partner.', 'Map RF chains to physical elements. Compare healthy and drifting panels at similar traffic loads. Track beam quality, throughput and false alarms before enabling any correction.','Test a reference link at peak and off-peak traffic. Compare packet loss and localization errors.'][sys]);
+const brief=['SANAD Technologies | Receiver integration',...['system','arraySize','model','access'].map(i=>el(i).value||'Model unspecified'),'Calibration access confirmed: '+(c?'Yes':'No'),route,advice,el('pilot').textContent,'Preliminary only. Hardware validation required.'].join('\n');
+el('discuss').href='mailto:majdi@sanadtech.dpdns.org?subject=SANAD%20pilot%20request&body='+encodeURIComponent(brief);
+el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));a.download='SANAD-integration.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+}
+document.querySelector('.fields').oninput=assess;
+const params=new URLSearchParams(location.search),size=['2x2','4x4','4x8','8x8'].indexOf(params.get('size'));
+if(size>=0)el('arraySize').selectedIndex=size;
+if(/^[0-6]$/.test(params.get('system')))el('system').selectedIndex=Number(params.get('system'));
+assess();
+
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42e040c07f6840c89b082e1c31e4d6a0"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

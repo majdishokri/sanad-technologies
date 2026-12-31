@@ -4,10 +4,16 @@
 @media(max-width:840px){section{grid-template-columns:1fr}.grid{max-width:280px}header{height:auto;padding:12px 0}.board,article{padding:16px}.metrics b{font-size:18px}.bars{gap:6px}.micro,small{font-size:10px}.tools{margin:14px 0}.tools div{gap:5px}button,select{padding:10px}#run{min-width:0}}
 a{text-decoration:none} .grid.cols8{gap:5px;width:100%}.grid.cols8 span{font-size:clamp(9px,1vw,12px)}.grid.cols2{width:59%}.grid .dim{opacity:.54}.grid button.warn,.grid button.good{opacity:1}.board{min-width:0}.grid button{min-width:0}.tools select{min-width:0}#badge{letter-spacing:1px}
 @media(max-width:560px){.board{padding:14px}.grid.cols8{gap:4px;max-width:none}.grid.cols8 span{font-size:9px}select{font-size:12px;padding:10px 4px}.tools div{width:100%}#mode{flex:1}.grid button.focus{outline-offset:0}}
-#linkrow{display:flex;align-items:center;gap:16px;margin:0 0 16px;flex-wrap:wrap;background:#e4ecfc;padding:12px 16px;border-radius:12px;font-size:14px}#linkrow label{display:flex;align-items:center;gap:8px}#speed{accent-color:#204df7;width:135px}#freq{font-variant-numeric:tabular-nums;font-weight:bold}#scenario{padding:9px}#linkrow [hidden]{display:none}#plan{font-size:11px}#linkrow a{margin-left:auto}#engine{font-weight:bold;color:#1c4bb4} @media(max-width:600px){#linkrow{gap:9px}#speed{width:110px}.tools{margin:10px 0}#linkrow a{margin-left:0}}</style>
-<main><header><a href="./" target="_top" aria-label="SANAD home" style="display:block;background:#030d1b;padding:3px 12px;border-radius:7px"><img src="assets/sanad.webp" alt="SANAD" style="display:block;width:120px;height:auto"></a><small id="badge"></small><small><a id="plan" href="./#integration" target="_top">Plan integration ↗</a></small></header>
+#linkrow{display:flex;align-items:center;gap:16px;margin:0 0 16px;flex-wrap:wrap;background:#e4ecfc;padding:12px 16px;border-radius:12px;font-size:14px}#linkrow label{display:flex;align-items:center;gap:8px}#speed{accent-color:#204df7;width:135px}#freq{font-variant-numeric:tabular-nums;font-weight:bold}#scenario{padding:9px}#linkrow [hidden]{display:none}#plan{font-size:11px}#linkrow a{margin-left:auto}#engine{font-weight:bold;color:#1c4bb4} @media(max-width:600px){#linkrow{gap:9px}#speed{width:110px}.tools{margin:10px 0}#linkrow a{margin-left:0}}body{background:#030c1c;color:#f3f9ff;color-scheme:dark}header,.metrics{border-color:#29415c}article,#linkrow,button,select{background:#091d34;border-color:#284760}small,label,.micro,.bars>div,p,details,footer{color:#bdd1e5}
+#run{background:#48e8f5;color:#041326;border-color:#48e8f5}#run:disabled{opacity:.58}#badge{background:#102e44;color:#88f2ff}
+a,#phase,#engine,.legend b{color:#57e9f7}.ok{color:#66edb8}.alert{color:#ffb27c}.track{background:#122c46;border-color:#48617a}.bars b{color:white}
+#loading{width:80px;accent-color:#48e8f5}.guide{font-size:15px;padding:12px 0;color:#c0d2e6}.guide a{text-decoration:underline}
+:focus-visible{outline:3px solid #ffbe54;outline-offset:3px}
+@media(max-width:650px){#linkrow label{flex-wrap:wrap}.tools div{flex-wrap:wrap}.tools select,#scenario{font-size:16px;max-width:100%}#mode{flex:auto}.tools button{flex:1}.metrics small{letter-spacing:0}.bars>div{min-width:0;font-size:11px}#linkrow{gap:10px}.guide{font-size:14px}.board{max-width:100%}}
+</style>
+<main><header><a href="./" target="_top" aria-label="SANAD home" style="display:block;background:#030d1b;padding:3px 12px;border-radius:7px"><img src="assets/sanad.webp" alt="SANAD" style="display:block;width:120px;height:auto"></a><small id="badge"></small><small><a id="plan" href="pilot.html" target="_top">Plan integration ↗</a></small></header>
 <div class="tools"><h1>Antenna recovery</h1><div><select id="size" aria-label="Array geometry"><option value="2x2">2 × 2 · 4</option><option selected value="4x4">4 × 4 · 16</option><option value="4x8">4 × 8 · 32</option><option value="8x8">8 × 8 · 64</option></select><select id="mode" aria-label="Test scenario"><option value="drift">Gain + phase drift</option><option value="rollback">Failed correction</option><option value="healthy">Healthy control</option></select><button id="run" disabled>Run test →</button><button id="reset">Reset</button></div></div>
-<div id="linkrow"><select aria-label="Channel scenario" id="scenario"><option value="ground">Terrestrial link</option><option value="satellite">LEO satellite · 2 GHz</option></select><label id="velocity" hidden>Radial speed <input type="range" min="-7" max="7" step=".25" value="6" title="Positive for approach, negative for recession" id="speed"><span id="speeds"></span></label><span id="freq"></span><span id="engine">Loading Python &amp; NumPy…</span><a id="film" href="./#starlink" hidden>Watch the recorded pass ↗</a><a href="./">SANAD home ↗</a></div><section><div class="board"><div class="row"><small id="geom"></small><small id="count"></small></div><div class="grid" id="array"></div><div class="row legend"><b id="target"></b><span id="hint">Choose any element</span></div></div>
+<p class="guide">Choose an element, press <b>Run test</b> and follow the drift score below. Recovery requires two checks below 2.00. <a href="industries.html#starlink">Watch the satellite study ↗</a></p><div id="linkrow"><select aria-label="Channel scenario" id="scenario"><option value="ground">Terrestrial link</option><option value="satellite">LEO satellite · 2 GHz</option></select><label id="velocity" hidden>Radial speed <input type="range" min="-7" max="7" step=".25" value="6" title="Positive for approach, negative for recession" id="speed"><span id="speeds"></span></label><span id="freq"></span><progress id="loading" max="3" value="0" aria-label="Preparing simulation"></progress><span role="status" id="engine">Loading Python…</span><a id="film" href="industries.html#starlink" hidden>Watch the recorded pass ↗</a><a href="./">SANAD home ↗</a></div><section><div class="board"><div class="row"><small id="geom"></small><small id="count"></small></div><div class="grid" id="array"></div><div class="row legend"><b id="target"></b><span id="hint">Choose any element</span></div></div>
 <div class="right"><article aria-live="polite"><div class="row"><small id="phase">SDDE &nbsp; / &nbsp; LOCATE 2D</small><small id="seq">96 reports per window</small></div><h2 id="heading"></h2><p id="desc"></p><div class="metrics"><div><small>Located</small><b id="found">—</b></div><div><small>Gain drift</small><b id="gain">—</b></div><div><small>Phase drift</small><b id="angle">—</b></div></div></article>
 <article><div class="row"><b>Peak drift score</b><small>Alarm threshold &nbsp; 2.00</small></div><div class="bars" id="bars"></div></article></div></section>
 <footer><span id="stamp"></span><span>Simulated pilots &nbsp; · &nbsp; No radio hardware</span><button id="download" disabled>Export run ↓</button></footer>
@@ -22,9 +28,9 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms)), num=i=>String(i+1).padStart(2,
 $('badge').textContent='Live computation • simulated radio';
 function panel(j=-1,cls=''){
  $('array').innerHTML='';
- let [a,bn]=dims();$('plan').href='./?size='+shape()+'#integration';$('geom').textContent=a+' × '+bn+' receiver array';$('count').textContent=count()+' elements';
+ let [a,bn]=dims();$('plan').href='pilot.html?size='+shape()+($('scenario').value==='satellite'?'&system=1':shape()==='8x8'?'&system=5':'&system=0');$('geom').textContent=a+' × '+bn+' receiver array';$('count').textContent=count()+' elements';
  $('array').style.gridTemplateColumns='repeat('+bn+',1fr)';$('array').className='grid cols'+bn;
- for(let i=0;i<count();i++){let b=document.createElement('button');b.innerHTML='<span>'+num(i)+'</span>';b.disabled=!allowed(i)||busy||$('mode').value==='healthy';b.className=i===j?cls:!busy&&!last&&i===k&&!b.disabled?'focus':'';b.classList.toggle('dim',!allowed(i)&&$('mode').value!=='healthy');b.onclick=()=>{k=i;reset()};$('array').append(b)}
+ for(let i=0;i<count();i++){let b=document.createElement('button');b.setAttribute('aria-label','Antenna '+num(i));b.setAttribute('aria-pressed',String(i===k&&$('mode').value!=='healthy'));b.innerHTML='<span>'+num(i)+'</span>';b.disabled=!allowed(i)||busy||$('mode').value==='healthy';b.className=i===j?cls:!busy&&!last&&i===k&&!b.disabled?'focus':'';b.classList.toggle('dim',!allowed(i)&&$('mode').value!=='healthy');b.onclick=()=>{k=i;reset()};$('array').append(b)}
  $('target').textContent=$('mode').value==='healthy'?'No injected drift':'Test element '+num(k);
 }
 function chart(...xs){$('bars').innerHTML=['Baseline','Test','Correction','Final'].map((label,i)=>{let v=xs[i]?.peak;return '<div><b>'+(v==null?'—':v.toFixed(2))+'</b><div class="track"><i style="height:'+(v==null?0:Math.min(100,Math.max(1.5,v/12*100)))+'%;background:'+(v>=2?'#ef753c':i===3?'#00a78a':'#3868ff')+'"></i></div>'+label+'</div>'}).join('')}
@@ -48,7 +54,7 @@ let py,done=0;
 (async()=>{try{
  importScripts(root+'pyodide.js');
  py=await loadPyodide({indexURL:root});
- await py.loadPackage('numpy');
+ postMessage({stage:1});await py.loadPackage('numpy');postMessage({stage:2});
  py.globals.set('report',n=>{if(n===96)done++;postMessage({progress:done*96+(n%96)})});
  py.runPython(\`# SPDX-FileCopyrightText: 2026 Majdi Shokri
 # SPDX-License-Identifier: Apache-2.0
@@ -346,11 +352,12 @@ let worker,resolveRun,rejectRun;
 function init(){
  let url=URL.createObjectURL(new Blob([workerText],{type:'text/javascript'}));
  worker=new Worker(url);URL.revokeObjectURL(url);
- function fail(msg){console.error(msg);$('engine').textContent='Engine unavailable · reload to retry';if(rejectRun)rejectRun(Error(msg));else tell('Runtime unavailable','Could not load Python','Allow cdn.jsdelivr.net and reload this page. No results were generated.','alert')}
+ function fail(msg){$('loading').hidden=true;console.error(msg);$('engine').textContent='Engine unavailable · reload to retry';if(rejectRun)rejectRun(Error(msg));else tell('Runtime unavailable','Could not load Python','Allow cdn.jsdelivr.net and reload this page. No results were generated.','alert')}
  worker.onerror=e=>fail(e.message);
  worker.onmessage=({data:d})=>{
  if(d.error)return fail(d.error);
- if(d.ready){$('engine').textContent='Engine ready';$('run').disabled=false}
+ if(d.stage){$('loading').value=d.stage;$('engine').textContent=d.stage===1?'Loading NumPy…':'Preparing algorithms…'}
+ if(d.ready){$('loading').hidden=true;$('engine').textContent='Engine ready';$('run').disabled=false}
  if(d.progress){$('engine').textContent=d.progress+' reports processed';$('hint').textContent=['Baseline','Test window','Correction check','Confirmation','Rollback'][Math.floor((d.progress-1)/96)]}
  if(d.result){$('engine').textContent='Computed locally';$('hint').textContent='Reviewing results';resolveRun(d.result)}
  };

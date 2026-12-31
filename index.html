@@ -1,198 +1,50 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SANAD Technologies | Deployment-ready self-healing AI-RAN</title>
-<meta name="description" content="SANAD detects and corrects antenna drift on compatible radios. Proof of concept complete. Explore self-healing AI-RAN for operator deployment in the UAE.">
-<meta name="theme-color" content="#050b26"><meta property="og:title" content="SANAD Technologies | Self-healing AI-RAN">
-<meta property="og:description" content="Deployment-ready antenna diagnostics and recovery under operator control."><meta property="og:type" content="website">
-<link rel="preload" as="image" href="assets/satellite.webp">
-<link rel="canonical" href="https://sanadtech.dpdns.org/">
-<meta property="og:image" content="https://sanadtech.dpdns.org/assets/orbit.webp"><style>
-*{box-sizing:border-box}body{margin:0;color:#081633;font:17px/1.55 Arial,sans-serif}a{color:inherit;text-underline-offset:5px}a:hover{opacity:.81}a:focus-visible,summary:focus-visible{outline:3px solid #ffa83a;outline-offset:5px}.skip{position:absolute;top:-90px;background:white;padding:10px;z-index:2}.skip:focus{top:0}
-.w{width:min(1160px,89%);margin:auto}.night,header{background:#050b26;color:white}header{background:linear-gradient(#050b26df,transparent 150px),linear-gradient(90deg,#02091df5,#02091da8 40%,transparent 70%),url('assets/satellite.webp') center right/cover no-repeat;background-color:#050b26}
-nav,.brand,.links,.actions,footer,.refs{display:flex;align-items:center}nav,footer{justify-content:space-between}nav{height:92px;border-bottom:1px solid #ffffff3d}.brand{text-decoration:none;font-size:23px;letter-spacing:.055em;font-weight:bold;line-height:1;gap:12px}.brand small{display:block;font-size:9px;letter-spacing:.19em;margin-top:5px}.mark{display:flex;gap:4px;align-items:end;transform:skew(-12deg)}.mark i{background:#78b7ff;width:7px;height:14px}.mark i+i{height:24px;background:#448aff}.mark i:last-child{height:33px;background:#2158ff}
-.links{gap:36px;font-size:15px}.links a,.actions a,.refs a{text-decoration:none}.links a:hover,.refs a:hover{text-decoration:underline}
-.hero{padding:clamp(85px,9vw,150px) 0 clamp(92px,11vw,165px)}.eyebrow{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.15em;color:#1749df}.night .eyebrow,header .eyebrow{color:#a7cfff}.hero .eyebrow:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:11px;background:#70ebbf}
-h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.05em;line-height:1.05}h1{font-size:clamp(68px,8vw,116px);margin:24px 0;line-height:.97}h1 span{color:#92bdff}.hero p{max-width:530px;font-size:clamp(18px,1.55vw,23px);color:#e3ecff}.actions,.refs{gap:24px;flex-wrap:wrap;font-size:15px;font-weight:bold}.actions{margin-top:36px}.button{background:#194ff4;color:white;padding:15px 22px;border-radius:6px;display:inline-block;text-decoration:none}.button:hover{background:#0c3acc;opacity:1}
-section{padding:92px 0}h2{font-size:clamp(38px,4vw,60px);margin:18px 0 26px;max-width:900px}h3{font-size:28px;letter-spacing:-.035em;margin-bottom:14px}p{color:#40506b;max-width:720px}.night p{color:#c2d0ed}.intro{font-size:21px}.grid,.pair{display:grid;gap:44px;margin-top:56px;grid-template-columns:repeat(3,1fr)}.pair{grid-template-columns:1fr 1fr;gap:8%;margin:0}.grid article{border-top:1px solid #bfcde4;padding-top:20px}.num{font-size:15px;color:#1749df;font-weight:bold;margin-bottom:28px}.tint{background:#f1f5fc}.metric{font-size:clamp(48px,5vw,78px);font-weight:bold;line-height:1.1;letter-spacing:-.055em;color:#184cef;margin:20px 0 14px}.night .metric{color:#91bcff}.refs{margin-top:24px;color:#1446da;gap:10px 22px}.night .refs{color:#a9caff}details{border-block:1px solid #425174;margin-top:42px}summary{padding:22px 0;cursor:pointer;font-weight:bold}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center;font-size:16px}th,td{padding:10px 3px;border-top:1px solid #354461}td.win{color:#93e1ff;font-weight:bold}th:first-child{text-align:left}.note{font-size:14px;margin:20px 0;max-width:930px}.stack p+p{margin-top:20px}footer{padding:28px 0;border-top:1px solid #435173;margin-top:70px;font-size:14px}#contact{padding-bottom:0}.mail{font-size:clamp(19px,2.4vw,34px);letter-spacing:-.035em;overflow-wrap:anywhere}
-@media(max-width:850px){.grid{gap:22px}.hero p{max-width:57%}header{background-position:75% center}.links{gap:18px}.grid h3{font-size:23px}}
-@media(max-width:690px){nav{height:auto;flex-direction:column;align-items:start;gap:22px;padding:24px 0 16px}.links{justify-content:space-between;width:100%;gap:8px;font-size:14px}.hero{padding:56px 0 215px}.hero p{max-width:100%}header{background-position:bottom right;background-size:100% 100%,100% 100%,100% auto}.hero .eyebrow{font-size:10px}h1{font-size:clamp(46px,13.6vw,77px)}section{padding:56px 0}.grid,.pair{grid-template-columns:1fr;gap:36px}.grid{margin-top:34px}.num{margin-bottom:12px}.actions{gap:18px;font-size:14px}.intro{font-size:18px}table{font-size:14px}.metric{margin-top:10px}footer{font-size:12px}.button{padding:14px 16px}}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}.choices{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;font-size:15px;font-weight:bold}.choices button{background:#eaf0fc;color:#18305a;border-radius:6px;padding:12px 18px}.night .choices button{background:#192748;color:white}.choices button[aria-pressed=true]{background:#1950ed;color:white}.night .choices button[aria-pressed=true]{background:#c8dfff;color:#091a40}.glass{border:1px solid #33466e;border-radius:18px;padding:25px;background:radial-gradient(ellipse,#143675,#091731 75%)}.caption{font:12px monospace;color:#bbd6ff;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}#panel{display:grid;gap:7px;margin:30px auto}#panel i{aspect-ratio:1;border-radius:16%;border:1px solid #5c7aa0;background:radial-gradient(circle,#82baff 4%,#193761 7%,#10264c 43%,#6d8cb7 46%,#122652 51%,#354f73 66%,#152848 70%);box-shadow:0 3px 6px #0005,inset 1px 1px #ffffff2b}#panel i.hot{background:radial-gradient(circle,#fff6c5,#ff8e47 26%,#a6431a 55%,#ffac61);box-shadow:0 0 23px #fa854999}.market{border-top:1px solid #cad6ef;padding-top:30px;align-items:start}.market .num{margin-bottom:10px}.work{margin-top:36px;gap:4%}.fields label{display:block;font-size:15px;font-weight:bold;margin:0 0 14px}.fields input:not([type=checkbox]),select{font-size:16px;font-weight:400;width:100%;padding:12px 10px;border:1px solid #bbc9e0;border-radius:6px;display:block;margin-top:5px;background:white}.brief{background:white;padding:34px;border-radius:16px;border:1px solid #d5deed}.brief h3{margin:16px 0}.brief a{color:#1646d6;cursor:pointer}.links{flex-wrap:wrap}
-@media(max-width:970px){.links{gap:14px;font-size:13px}.duo{grid-template-columns:1fr;gap:26px}.glass{width:100%;max-width:530px}.choices button{padding:10px 12px}.brief{padding:22px}.glass{padding:16px}.caption{font-size:11px}#panel{gap:4px}.fields,.brief,.duo>div{min-width:0}}
-#starlink{background:#061429;color:white;padding:64px 0}#starlink .duo{grid-template-columns:1.25fr 1fr}#starlink video{display:block;width:100%;max-width:440px;margin:auto;aspect-ratio:4/5;object-fit:contain;background:#030d1b;border-radius:14px;box-shadow:0 12px 50px #0005;border:1px solid #28405b}#starlink .eyebrow{color:#70ebd5}#starlink p{color:#ccdaf1}#starlink .note{color:#abc0db}#starlink .actions{margin-top:26px}#starlink .actions a:not(.button){text-decoration:underline}#starlink h2{max-width:540px}@media(max-width:800px){#starlink .duo{grid-template-columns:1fr}#starlink{padding:46px 0}} </style><style>
-.brand img{display:block;width:162px;height:auto}
-nav{height:82px}.links{gap:clamp(12px,1.55vw,26px)}.links a:last-child,.hero .actions a:last-child{border:1px solid #ffffff65;border-radius:8px;padding:11px 17px}
-.hero{padding:clamp(64px,6vw,106px) 0 clamp(74px,7vw,120px)}
-.hero .eyebrow,.night .eyebrow{color:#84e9ff}h1 span{color:#31e3fa}
-.hero .actions{gap:12px}.hero .actions a{padding:14px 20px;border-radius:8px}
-.night .button,header .button,.night .choices button[aria-pressed=true]{color:#00162b;background:#34e5fa}
-.night .button:hover,header .button:hover{background:#a1f5ff}
-.membership{background:#020c1c;color:#dce6fa;font-size:16px;border-top:1px solid #233550}
-.membership .w{display:flex;gap:24px;align-items:center;min-height:100px}
-.membership img,.orbit img{display:block;max-width:100%;height:auto}
-.membership a:last-child{margin-left:auto;color:#84e9ff;text-decoration:none;font-weight:bold;font-size:14px}
-.orbit{display:block;margin:32px 0;border-radius:14px;overflow:hidden;cursor:zoom-in}
-.orbit:hover{opacity:1}.orbit img{width:100%}
-section{padding:clamp(52px,6vw,86px) 0}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e68a04;outline-offset:3px}
-.choices button{min-height:44px}.refs{row-gap:16px}.refs a:hover{text-decoration:underline}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-@media(max-width:970px){
-nav{position:relative;height:auto;min-height:72px;flex-flow:row wrap;align-items:center;padding:10px 0;gap:8px}
-.brand img{width:134px}#menu{background:#091a32;color:white;border:1px solid #607494;border-radius:7px;padding:11px 14px}
-.links{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:0;font-size:15px}
-.links a,.links a:last-child{padding:13px 7px;border:0;border-top:1px solid #ffffff32;border-radius:0}
-#menu:not([hidden])[aria-expanded=false]+.links{display:none}
-.membership .w{gap:12px;font-size:14px}.membership a:first-child{flex:0 0 155px}.membership a:last-child{display:none}
-}
-@media(max-width:690px){
-.hero{padding:44px 0 54vw}.hero .actions a{padding:13px 12px;font-size:14px}
-.hero .actions{gap:9px}.hero p{font-size:17px}.hero .eyebrow{letter-spacing:.1em}
-.membership .w{min-height:86px;line-height:1.4}.membership a:first-child{flex-basis:42%}
-.orbit{margin:20px 0;border-radius:8px}h2{font-size:clamp(32px,8vw,41px)}
-#markets{display:grid;grid-template-columns:1fr 1fr}#markets button{padding:10px 4px;font-size:14px}
-select,input{font-size:16px;max-width:100%}.market .refs{flex-direction:column;align-items:flex-start}
-}
-</style><style>
-header{background-position:center,center,center 36%}
-#mimo{background:#07142a;color:white}
-#mimo img{width:100%;display:block;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:right;border-radius:16px}
-#mimo h2{font-size:clamp(34px,3.5vw,54px)}
-#mimo p+p{margin-top:16px}
-#mimo .actions{margin-top:24px}
-#mimo .actions a:last-child{text-decoration:underline}
-#mimo .duo>div{min-width:0}
-@media(max-width:1050px) and (min-width:691px){
-header{background-position:center,center,62% center}
-.hero p{max-width:52%}h1{font-size:7.7vw}
-}
-@media(max-width:690px){
-header{background-position:center,center,bottom right;background-image:linear-gradient(#02091d calc(100% - 56vw),transparent calc(100% - 43vw)),none,url('assets/satellite.webp')}
-.hero{padding-bottom:60vw}
-}
-</style></head>
-<body id="top"><a class="skip" href="#main">Skip to content</a>
-<header><div class="w"><nav aria-label="Main"><a class="brand" href="#top"><img src="assets/sanad.webp" alt="SANAD" width="640" height="213"></a><button id="menu" aria-expanded="false" aria-controls="navigation" hidden>Menu ☰</button>
-<div class="links" id="navigation"><a href="#technology">Product</a><a href="#mimo">Massive MIMO</a><a href="#lab">Live lab</a><a href="#satellite">Applications</a><a href="#integration">Integration</a><a href="#research">Benchmarks</a><a href="qmine.html">Qmine</a><a href="#contact">Contact us ↗</a></div></nav>
-<div class="hero"><div class="eyebrow">Deployment ready · PoC complete</div><h1>Self-healing<br><span>AI-RAN</span></h1>
-<p>SANAD detects antenna drift, applies approved corrections and checks recovery. Explore Massive MIMO arrays and satellite links.</p>
-<div class="actions"><a class="button" href="lab.html?size=4x4">Run live demo →</a><a href="#integration">Check compatibility ↓</a></div></div></div></header>
-<aside class="membership"><div class="w"><a href="https://www.nvidia.com/en-us/startups/"><img src="assets/inception.svg" alt="NVIDIA Inception Program" width="190" height="82"></a><div>SANAD is a member of NVIDIA Inception.</div><a href="#about">Meet the founder →</a></div></aside>
-<main id="main"><section id="technology"><div class="w"><div class="eyebrow">How SANAD works</div><h2>Correct antenna drift while the cell stays online</h2>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-healing AI-RAN | SANAD Technologies</title><meta name="description" content="SANAD detects antenna drift and verifies corrections on compatible arrays. Explore live simulations, benchmarks and operator pilots.">
+<link rel="canonical" href="https://sanadtech.dpdns.org/"><meta name="theme-color" content="#030c1c">
+<meta property="og:title" content="Self-healing AI-RAN | SANAD"><meta property="og:description" content="SANAD detects antenna drift and verifies corrections on compatible arrays. Explore live simulations, benchmarks and operator pilots."><meta property="og:image" content="https://sanadtech.dpdns.org/assets/orbit.webp">
+<link rel="stylesheet" href="sanad.css"><link rel="preload" as="image" href="assets/satellite.webp"><link rel="alternate" hreflang="ar" href="https://sanadtech.dpdns.org/ar.html"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><div class="bar"><nav class="w" aria-label="Main"><a class="brand" href="./"><img src="assets/sanad.webp" alt="SANAD" width="640" height="213"></a><button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu ☰</button>
+<div class="links" id="navigation">
+<details><summary>Products</summary><div><a href="./#technology">Self-healing AI-RAN</a><a href="./#sdde">SDDE estimation</a><a href="./#locate">LOCATE 2D</a><a href="qmine.html">Qmine semantic search</a></div></details>
+<details><summary>Industries</summary><div><a href="industries.html#mimo">Telecom &amp; Massive MIMO</a><a href="industries.html#satellite">Satellite &amp; NTN</a><a href="industries.html#uav">UAV &amp; robotics</a><a href="industries.html#cities">Smart cities</a><a href="industries.html#sixg">6G research</a></div></details>
+<a href="lab.html">Live lab</a><a href="research.html">Research</a><a href="company.html">Company</a><a lang="ar" href="ar.html">العربية</a><a class="button" href="pilot.html">Request a pilot →</a></div></nav></div>
+<main id="main"><div class="hero"><div class="w"><div class="eyebrow">Self-healing AI-RAN · Proof of concept complete</div>
+<h1>Intelligence behind<br><span>every signal.</span></h1>
+<p>Find a drifting antenna before sending a technician. SANAD identifies the affected element, applies an approved correction and verifies recovery on compatible arrays.</p>
+<div class="actions"><a class="button" href="lab.html?size=4x4">Run live demo →</a><a class="outline" href="pilot.html">Request a pilot</a></div></div></div><div class="strip"><div class="w proof"><a href="https://www.nvidia.com/en-us/startups/"><img src="assets/inception.svg" width="190" height="82" alt="Member of NVIDIA Inception"></a><a href="research.html#research"><b dir="ltr">Top 2</b>Sionna Bench ↗<small>11 signal levels</small></a><a href="research.html#gpu"><b dir="ltr">9.77×</b>GPU throughput ↗<small>vs. RKHS-L · batch 4</small></a><a href="research.html#gpu"><b dir="ltr">92.9%</b>Less GPU board energy ↗<small>Per realization vs. RKHS-L</small></a><a href="research.html#localization"><b dir="ltr">99.57%</b>Fault localization ↗<small>Urban macro simulation</small></a></div></div><section class="night" id="lab"><div class="w duo"><div><div class="eyebrow">Interactive lab &nbsp; / &nbsp; Simulated signals</div><h2>Choose an array.<br>Trace a fault.</h2><p>Run SDDE and LOCATE 2D in your browser. Test any element with fresh simulated pilots, or explore how satellite motion shifts the received frequency.</p>
+<div class="choices" id="geometry"><button>2 × 2</button><button aria-pressed="true">4 × 4</button><button>4 × 8</button><button>8 × 8</button></div>
+<a class="button" id="openlab" href="lab.html?size=4x4">Open simulation →</a>
+<p class="note" id="coverage" aria-live="polite"></p></div>
+<div class="glass"><div class="caption"><span id="arrname"></span><span>SDDE + LOCATE 2D</span></div><div id="panel"></div><div class="caption"><span id="incident"></span><span id="score"></span></div></div></div></section><section id="technology"><div class="w"><div class="eyebrow">How SANAD works</div><h2>From a weak signal to a verified correction</h2>
 <p class="intro">A site can stay in service even as one antenna weakens the radio link. SANAD helps network teams isolate the fault and check that the correction worked.</p>
 <div class="grid">
-<article><div class="num">01 &nbsp; / &nbsp; SDDE</div><h3>Estimate the channel</h3><p>SDDE uses signal delays and frequency shifts to estimate how the radio channel changes, without training a neural network.</p></article>
-<article><div class="num">02 &nbsp; / &nbsp; LOCATE 2D</div><h3>Find the antenna</h3><p>On a suspect panel, LOCATE 2D compares signals across the array to identify one element with gain or phase drift.</p></article>
+<article id="sdde"><div class="num">01 &nbsp; / &nbsp; SDDE</div><h3>Estimate the channel</h3><p>SDDE uses signal delays and frequency shifts to estimate how the radio channel changes, without training a neural network.</p></article>
+<article id="locate"><div class="num">02 &nbsp; / &nbsp; LOCATE 2D</div><h3>Find the antenna</h3><p>On a suspect panel, LOCATE 2D compares signals across the array to identify one element with gain or phase drift.</p></article>
 <article><div class="num">03 &nbsp; / &nbsp; Recovery control</div><h3>Verify the correction</h3><p>The controller applies an approved adjustment and checks fresh measurements. If the drift score remains high, it restores the previous settings.</p></article>
-</div></div></section>
-<section class="night" id="mimo"><div class="w duo">
-<div><div class="eyebrow">5G-Advanced / Massive MIMO</div>
-<h2>Find one drifting element in a busy cell</h2>
-<p>At a crowded stadium, a drop in throughput could come from traffic or a drifting antenna. With per-element measurements, operators can check a suspect panel before sending a technician.</p>
-<p>In the 8 × 8 simulation, choose one of 64 elements, inject drift and check whether SANAD identifies it. Compare the peak drift score before and after correction.</p>
-<div class="actions"><a class="button" href="lab.html?size=8x8">Try the 64-element demo →</a><a href="#integration" id="planMimo">Plan a site trial ↓</a></div>
-<p class="note" style="margin-top:18px">The demo simulates a receiver array. A 64T64R radio needs separate validation of its RF chains, element mapping and calibration controls.</p></div>
-<img src="assets/tower.webp" width="1600" height="901" loading="lazy" alt="Cell tower with a panel antenna overlooking a city at night">
-</div></section>
-<section class="night" id="lab"><div class="w duo"><div><div class="eyebrow">Interactive lab &nbsp; / &nbsp; Simulated signals</div><h2>Choose an array.<br>Trace a fault.</h2><p>Run SDDE and LOCATE 2D in your browser. Test any element with fresh simulated pilots, or explore how satellite motion shifts the received frequency.</p>
-<div class="choices" id="geometry"><button>2 × 2</button><button aria-pressed="true">4 × 4</button><button>4 × 8</button><button>8 × 8</button></div>
-<a class="button" id="openlab" href="lab.html?size=4x4">Run live lab ↗</a>
-<p class="note" id="coverage"></p></div>
-<div class="glass"><div class="caption"><span id="arrname"></span><span>SDDE + LOCATE 2D</span></div><div id="panel"></div><div class="caption"><span id="incident"></span><span id="score"></span></div></div></div></section>
-<section id="satellite"><div class="w"><div class="eyebrow">Applications</div><h2>From cell sites to satellite links</h2>
-<a class="orbit" href="assets/orbit.webp" aria-label="View full-size satellite banner"><img src="assets/orbit.webp" alt="SANAD Antenna Intelligence — satellites in orbit above Earth, NVIDIA Inception Program" width="1536" height="384" loading="lazy"></a>
-<div id="markets" class="choices"><button>5G-Advanced</button><button aria-pressed="true">Satellite &amp; NTN</button><button>UAV systems</button><button>6G research</button></div>
-<div class="duo market"><div><h3 id="marketTitle"></h3><p id="marketText"></p><div class="refs"><a href="#starlink" id="filmLink">Watch the 40s film ↓</a><a href="#integration" id="scope">Plan an integration ↓</a><a href="https://doi.org/10.5281/zenodo.25159554" id="study">Measured satellite study ↗</a><a id="leo" href="lab.html?scenario=satellite">Run satellite simulation ↗</a></div></div><div><div class="num" id="readiness"></div><p id="next"></p></div></div></div></section>
-<section id="starlink"><div class="w duo"><div><div class="eyebrow">Recorded satellite pass &nbsp; / &nbsp; 40 seconds</div><h2>Inside a Starlink radio signal</h2><p class="intro">How accurately can SDDE predict the parts of a signal it hasn’t seen? See how it performs on 50 milliseconds of radio data recorded by the UT Austin Radionavigation Laboratory.</p>
-<p class="note">On this pass, SDDE-F beat RKHS-L by 0.30 dB on the wideband pilot test. Flat least squares performed best on narrowband edge pilots. The study tested prediction accuracy. Antenna recovery runs separately in the simulator.</p>
-<div class="actions"><a class="button" href="lab.html?scenario=satellite">Try the Doppler simulation ↗</a><a href="https://doi.org/10.5281/zenodo.25159554">Read the study ↗</a></div></div>
-<div><video aria-label="Inside a Starlink radio signal, recorded pilot prediction study" controls playsinline preload="none" poster="starlink.jpg" src="starlink-sdde.mp4"><a href="starlink-sdde.mp4">Open the video</a></video><div class="refs" style="justify-content:center;color:#bad8ff"><a href="starlink-sdde.mp4">Open full-size video ↗</a></div></div></div></section>
-<section id="integration" class="tint"><div class="w"><div class="eyebrow">Integration planner</div><h2>What can your receiver support?</h2><p class="intro">Select the hardware and interfaces you can access. Generate a technical brief for your engineering team.</p>
-<div class="duo work"><div class="fields">
-<label>Deployment<select id="system"><option>5G-Advanced site</option><option>Satellite ground terminal</option><option>Onboard satellite receiver</option><option>UAV or ground station</option><option>6G research testbed</option><option>Massive MIMO cell site</option></select></label>
-<label>Array geometry<select id="arraySize"><option>2 × 2</option><option selected>4 × 4</option><option>4 × 8</option><option>8 × 8</option><option>Other or unknown</option></select></label>
-<label>Radio model or antenna dimensions (optional)<input maxlength="85" id="model" placeholder="Model, panel width × height or dish diameter"></label>
-<label>Available measurements<select id="access"><option>Unknown or summary KPIs only</option><option>Pilot samples only</option><option>Per-element covariance only</option><option>Per-element pilots and covariance</option></select></label>
-<label><input type="checkbox" id="control"> Operator-approved calibration and rollback access</label></div>
-<div class="brief" aria-live="polite"><div class="eyebrow">Preliminary assessment</div><h3 id="route"></h3><p id="advice"></p><p class="note" id="pilot"></p><div class="actions"><button class="button" id="save">Save brief ↓</button><a id="discuss">Draft email ↗</a></div></div></div>
-<p class="note">This assessment uses your selections. Hardware compatibility requires a lab test. Your inputs stay in your browser until you choose to share them.</p>
-<div class="grid"><article><h3>Integration services</h3><p>Connect one radio model, map its measurements and agree on correction limits and rollback tests.</p></article><article><h3>Receiver licensing</h3><p>Annual software licenses cover eligible receivers across sites. Terms depend on array size and deployment scale.</p></article><article><h3>OEM partnerships</h3><p>Equipment manufacturers can discuss embedded deployment and royalties per enabled unit.</p></article></div></div></section>
-<section id="research" class="night"><div class="w"><div class="eyebrow">NVIDIA Sionna Bench &nbsp; / &nbsp; SDDE-GC</div><h2>Top two at all 11 tested signal levels</h2>
-<p class="intro">SANAD calculated these ranks from NVIDIA’s published results for 24 estimators in a 3GPP urban microcell simulation at 3 km/h.</p>
-<div class="grid"><article><div class="metric">#1</div><h3>All three metrics at 10 dB</h3><p>SDDE-GC achieved the lowest channel estimation error, bit error rate and block error rate.</p></article>
-<article><div class="metric">33 of 33</div><h3>Top-two results</h3><p>Across 11 signal levels, SDDE-GC placed first 10 times, including three ties, and second 23 times.</p></article>
-<article><div class="metric">15 dB</div><h3>Two wins and a tie</h3><p>SDDE-GC ranked first for channel estimation and bit error rate and shared first for block error rate.</p></article></div>
-<details><summary>View all 33 rankings by signal level</summary>
-<table aria-label="SDDE-GC rank among 24 estimators"><thead><tr><th scope="col">Eb/N0 (dB)</th><th scope="col">NMSE</th><th scope="col">BER</th><th scope="col">BLER</th></tr></thead><tbody><tr><th scope="row">-10</th><td>#2</td><td>#2</td><td>#2</td></tr>
-<tr><th scope="row">-7.5</th><td>#2</td><td>#2</td><td>#2</td></tr>
-<tr><th scope="row">-5</th><td>#2</td><td>#2</td><td>#2</td></tr>
-<tr><th scope="row">-2.5</th><td>#2</td><td>#2</td><td>#2</td></tr>
-<tr><th scope="row">0</th><td>#2</td><td>#2</td><td>#2</td></tr>
-<tr><th scope="row">2.5</th><td>#2</td><td>#2</td><td>#2</td></tr>
-<tr><th scope="row">5</th><td>#2</td><td>#2</td><td>#2</td></tr>
-<tr><th scope="row">7.5</th><td class="win">#1</td><td>#2</td><td class="win">Tied #1</td></tr>
-<tr><th scope="row">10</th><td class="win">#1</td><td class="win">#1</td><td class="win">#1</td></tr>
-<tr><th scope="row">12.5</th><td class="win">#1</td><td>#2</td><td class="win">Tied #1</td></tr>
-<tr><th scope="row">15</th><td class="win">#1</td><td class="win">#1</td><td class="win">Tied #1</td></tr></tbody></table>
-<p class="note">NMSE measures normalized mean squared error. BER and BLER measure bit and block error rates. Lower is better. Equal minimum values share first place. Data snapshot from 21 December 2026.</p></details>
-<div class="refs"><a href="https://github.com/NVlabs/sionna-bench/blob/main/leaderboard/mimo_ofdm_chest/data.json">Benchmark data ↗︎</a><a href="https://github.com/NVlabs/sionna-bench/pull/3">Merged contribution ↗︎</a><a href="https://doi.org/10.5281/zenodo.25159554">SDDE-GC preprint ↗︎</a></div>
-</div></section>
-<section><div class="w"><div class="eyebrow">Wireless performance</div><h2>Component tests</h2><div class="pair stack">
-<article><div class="metric">98.16%</div><h3>LOCATE 2D localization accuracy</h3><p>LOCATE identified the correct antenna in 2,721 of 2,772 urban microcell cases and 2,760 of 2,772 urban macrocell cases (99.57%). Each simulated case used 96 reports and one drifting element on a 16-antenna panel.</p>
-<p>On the four-window microcell workload, median CPU time was 12.27 ms for LOCATE and 99.60 ms for sparse OWLS. Sparse OWLS achieved 100% accuracy at 96 reports.</p>
-<div class="refs"><a href="https://github.com/majdishokri/SANAD-LOCATE-2D/blob/main/docs/heldout126/README.md">Held-out results ↗︎</a><a href="https://doi.org/10.5281/zenodo.25471880">LOCATE preprint ↗︎</a></div></article>
-<article><div class="metric">2.83×</div><h3>Faster SDDE V0.1 evaluation</h3><p>In a separate NVIDIA L4 test, SDDE V0.1 ran the full evaluation 2.83 times as fast as tuned RKHS, used 45.5% less peak GPU memory and reduced mean relative estimation error by 11.19% across 11 signal levels.</p>
-<p>In a separate batch-four comparison with default RKHS-L, SDDE-GC delivered 9.77× the throughput and used 92.9% less sampled GPU board energy per realization.</p>
-<div class="refs"><a href="https://doi.org/10.5281/zenodo.25439718">V0.1 evidence ↗︎</a><a href="https://github.com/majdishokri/SANAD-Delay-Doppler-Estimator-SDDE-">GPU profiling ↗︎</a><a href="https://doi.org/10.5281/zenodo.25441340">SDDE study ↗</a><a href="https://doi.org/10.5281/zenodo.25471880">LOCATE 2D study ↗</a></div></article></div>
-<p class="note">These studies measure individual components under test conditions. Live-network recovery time and site savings depend on the deployment. Benchmark inclusion does not imply vendor certification.</p></div></section>
-<section class="tint" id="about"><div class="w pair stack"><article><div class="eyebrow">Founder &nbsp; / &nbsp; United Arab Emirates</div><h2>Majdi Shokri</h2><p>Majdi developed SDDE and LOCATE 2D. A member of the NVIDIA 6G Developer Program, he leads SANAD’s wireless engineering and operator partnerships.</p><p>Previously, he led Emirates Transport Technology Solutions in Abu Dhabi and secured more than AED 20 million in new business.</p><div class="refs"><a href="https://www.linkedin.com/in/majdishokri/">LinkedIn ↗︎</a><a href="https://github.com/majdishokri">GitHub ↗︎</a></div></article>
-<article><div class="eyebrow">Semantic search &nbsp; / &nbsp; SANAD-Qmine</div><div class="metric">#1 of 277</div><h3>MTEB SciFact Retrieval</h3><p>Majdi’s 335M-parameter retrieval model ranked first on SciFact on 28 December 2026. After fine-tuning on SciFact training examples, it scored 0.87284 nDCG@10 and 93.52% Recall@10 on the test split.</p>
-<div class="refs"><a class="button" href="qmine.html">Watch Qmine applications →</a><a href="https://leaderboard.mteb.org/tasks/SciFact">Leaderboard ↗︎</a><a href="https://github.com/embeddings-benchmark/results/pull/888">Results ↗︎</a><a href="https://huggingface.co/MajdiA/SANAD-Qmine">Model ↗︎</a></div></article></div></section>
-<section id="contact" class="night"><div class="w"><div class="eyebrow">Operator deployments</div><h2>Is your radio compatible?</h2><p class="intro">SANAD is ready for its first operator rollout on radios that expose channel measurements and support approved calibration changes. Share your radio model and available interfaces to discuss integration and annual receiver licensing.</p>
-<div class="actions"><a class="mail" href="mailto:majdi@sanadtech.dpdns.org?subject=SANAD%20AI-RAN%20deployment">majdi@sanadtech.dpdns.org ↗︎</a></div>
-<footer><span>© 2026 SANAD Technologies</span><a href="#top">Back to top ↑</a></footer></div></section></main><script>
-const menu=document.getElementById('menu');
-const mobile=matchMedia('(max-width:970px)');
-function toggleMenu(open){
- menu.setAttribute('aria-expanded',String(open));
- menu.textContent=open?'Close ×':'Menu ☰';
-}
-function resizeNav(){menu.hidden=!mobile.matches;toggleMenu(false)}
-resizeNav();mobile.addEventListener('change',resizeNav);
-menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
-document.getElementById('navigation').onclick=()=>toggleMenu(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus()}});
+</div></div></section><section><div class="w duo"><img class="photo" src="assets/tower.webp" width="1600" height="901" alt="Panel antenna above a city" loading="lazy"><div><div class="eyebrow">Applications</div><h2>Where can SANAD work?</h2><p>Explore the measurements and hardware access needed for each application, from a busy cell site to a moving satellite link.</p><div class="refs"><a href="industries.html#mimo">Massive MIMO →</a><a href="industries.html#satellite">Satellite →</a><a href="industries.html#uav">UAVs →</a><a href="industries.html#cities">Smart cities →</a></div></div></div></section><section id="contact"><div class="w signature"><div><div class="eyebrow">Operator pilots</div><h2>Start with one radio.</h2><p>Tell us which measurements your team can access. We’ll scope a lab test and agree on recovery criteria before any network change.</p></div><div class="actions"><a class="button" href="pilot.html">Request a pilot →</a><a class="outline" href="mailto:majdi@sanadtech.dpdns.org?subject=SANAD%20technical%20demo%20request&amp;body=Please%20suggest%20a%20time%20for%20a%20technical%20demo.%0AOrganization%3A%20%0ATime%20zone%3A%20">Request a demo ↗</a></div></div></section></main><footer class="w"><span>© 2026 SANAD Technologies</span><a href="mailto:majdi@sanadtech.dpdns.org">majdi@sanadtech.dpdns.org</a><a href="qmine.html">Qmine</a><a href="company.html#privacy">Privacy</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('navigation'),mobile=matchMedia('(max-width:960px)');
+function closeNav(){menu.hidden=!mobile.matches;menu.setAttribute('aria-expanded','false');menu.textContent='Menu ☰';nav.querySelectorAll('details').forEach(x=>x.open=false)}
+closeNav();mobile.addEventListener('change',closeNav);
+menu.onclick=()=>{if(menu.getAttribute('aria-expanded')==='true')closeNav();else{menu.setAttribute('aria-expanded','true');menu.textContent='Close ×'}};
+document.addEventListener('click',e=>{if(!e.target.closest('.bar')||e.target.closest('.links a'))closeNav();else if(e.target.matches('summary'))nav.querySelectorAll('details').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){let d=nav.querySelector('details[open]');if(d){d.open=false;d.querySelector('summary').focus()}else if(menu.getAttribute('aria-expanded')==='true'){closeNav();menu.focus()}}});
+document.querySelector('.bar').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))closeNav()});
+
+const redirects={mimo:'industries',satellite:'industries',starlink:'industries',research:'research',about:'company',integration:'pilot'};
+function legacy(){const k=location.hash.slice(1);if(Object.hasOwn(redirects,k))location.replace(redirects[k]+'.html'+location.search+location.hash)}
+legacy();addEventListener('hashchange',legacy);
 const el=id=>document.getElementById(id), put=(id,t)=>el(id).textContent=t;
-const cases=[
-['Mobile network operators','Identify drift on a suspect panel and check whether a remote adjustment can resolve it before dispatching a technician.','Ready for operator integration','Start with one radio model. Compare recovery time, repeat faults and site visits with the existing maintenance process.'],
-['Satellite operators and terminal manufacturers','Evaluate low Earth orbit links on the ground first. SDDE can estimate a changing channel from compatible pilots. LOCATE 2D requires measurements from individual elements of a rectangular array.','Receiver validation required','Pilot prediction on one measured Starlink pass produced mixed results. The next step is to replay multiple passes with Doppler compensation and compare prediction error and latency. Onboard deployment requires separate qualification.'],
-['Drone fleets and ground stations','Investigate link degradation during movement by replaying synchronized pilot measurements and flight telemetry.','Flight testing pending','Begin on a bench with recorded traces. Measure packet loss and recovery across speeds before planning controlled flight tests.'],
-['Larger arrays for future 6G networks','Study how changes in antenna count and mobility affect the ability to distinguish channel variation from hardware drift.','Research programme','Seek an Abu Dhabi testbed partner to evaluate localization accuracy, false corrections and processing time under realistic mobility.']];
 function choice(id,fn,initial){let list=[...el(id).children];list.forEach((b,i)=>b.onclick=()=>{list.forEach(n=>n.setAttribute('aria-pressed',n===b));fn(i)});list[initial].click()}
-function assess(){
-let sys=el('system').selectedIndex,idx=el('arraySize').selectedIndex,a=el('access').selectedIndex,c=el('control').checked;
-let route=idx===4?'Review antenna geometry':!a?'Confirm measurement access':a===1?'Channel estimation study':a===2||!c?'Read-only diagnostics':'Controlled recovery trial';
-let advice=idx===4?'Provide the element map, spacing and orientation. A single dish cannot be treated as a rectangular array.':!a?'Request pilot samples or per-element covariance from the vendor. Summary performance counters cannot identify a drifting element.':a===1?'Confirm pilot timing and frequency layout for SDDE. For localization, check whether the samples preserve separate element channels.':a===2?'Test LOCATE 2D on time-ordered array covariance reports. Add pilot samples to evaluate SDDE.':!c?'Evaluate channel estimation and fault localization without writing to the radio. Obtain calibration permission before attempting recovery.':'Start in a lab with known drift and healthy controls. Require rollback on a failed correction and verify the result on fresh measurements.';
-put('route',route);put('advice',advice);
-put('pilot',['Compare results against historical incidents on one radio model.','Use recorded passes with timestamps and Doppler compensation. Validate the terminal on the ground.','Use a ground-based payload emulator first. Review onboard power, latency and command restrictions.','Replay representative flight traces before any controlled trial.','Define a research waveform and mobility profile with a testbed partner.', 'Map RF chains to physical elements. Compare healthy and drifting panels at similar traffic loads. Track beam quality, throughput and false alarms before enabling any correction.'][sys]);
-const brief=['SANAD Technologies | Receiver integration',...['system','arraySize','model','access'].map(i=>el(i).value||'Model unspecified'),'Calibration access confirmed: '+(c?'Yes':'No'),route,advice,el('pilot').textContent,'Preliminary only. Hardware validation required.'].join('\n');
-el('discuss').href='mailto:majdi@sanadtech.dpdns.org?subject=SANAD%20integration%20review&body='+encodeURIComponent(brief);
-el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));a.download='SANAD-integration.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-}
-document.querySelector('.fields').oninput=assess;
 choice('geometry',i=>{
 let [r,c,k]=[[2,2,1],[4,4,6],[4,8,15],[8,8,31]][i],n=r*c;
-put('arrname',r+' × '+c+'  /  '+n+' elements');put('incident','Example fault · element '+(k+1));put('score','Selectable in lab');
+put('arrname',r+' × '+c+'  /  '+n+' elements');put('incident','Example fault · element '+(k+1));put('score','Array preview');
 el('panel').style.gridTemplateColumns='repeat('+c+',1fr)';el('panel').style.maxWidth=(c===2?200:c===4?312:380)+'px';el('panel').innerHTML=Array.from({length:n},(_,j)=>'<i class="'+(j===k?'hot':'')+'"></i>').join('');
-el('openlab').href='lab.html?size='+r+'x'+c;el('leo').href=el('openlab').href+'&scenario=satellite';el('arraySize').selectedIndex=i;assess();
+el('openlab').href='lab.html?size='+r+'x'+c;el('openlab').textContent='Open '+n+'-element simulation →';
 put('coverage','All '+n+' elements available. Each window uses 96 simulated reports. The first run downloads Python and NumPy.')
 },Math.max(0,['2x2','4x4','4x8','8x8'].indexOf(new URLSearchParams(location.search).get('size')||'4x4')));
-choice('markets',i=>{cases[i].forEach((t,j)=>put(['marketTitle','marketText','readiness','next'][j],t));el('filmLink').hidden=el('study').hidden=el('leo').hidden=i!==1;el('system').selectedIndex=[0,1,3,4][i];assess()},1);
-el('planMimo').onclick=()=>{
- el('system').selectedIndex=5;
- el('arraySize').selectedIndex=3;
- assess();
-};
+
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42e040c07f6840c89b082e1c31e4d6a0"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

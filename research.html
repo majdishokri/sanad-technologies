@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireless benchmarks | SANAD Technologies</title><meta name="description" content="Review SDDE and LOCATE 2D test conditions, rankings, GPU comparisons and research links.">
+<link rel="canonical" href="https://sanadtech.dpdns.org/research.html"><meta name="theme-color" content="#030c1c">
+<meta property="og:title" content="Wireless benchmarks | SANAD"><meta property="og:description" content="Review SDDE and LOCATE 2D test conditions, rankings, GPU comparisons and research links."><meta property="og:image" content="https://sanadtech.dpdns.org/assets/orbit.webp">
+<link rel="stylesheet" href="sanad.css"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><div class="bar"><nav class="w" aria-label="Main"><a class="brand" href="./"><img src="assets/sanad.webp" alt="SANAD" width="640" height="213"></a><button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu ☰</button>
+<div class="links" id="navigation">
+<details><summary>Products</summary><div><a href="./#technology">Self-healing AI-RAN</a><a href="./#sdde">SDDE estimation</a><a href="./#locate">LOCATE 2D</a><a href="qmine.html">Qmine semantic search</a></div></details>
+<details><summary>Industries</summary><div><a href="industries.html#mimo">Telecom &amp; Massive MIMO</a><a href="industries.html#satellite">Satellite &amp; NTN</a><a href="industries.html#uav">UAV &amp; robotics</a><a href="industries.html#cities">Smart cities</a><a href="industries.html#sixg">6G research</a></div></details>
+<a href="lab.html">Live lab</a><a href="research.html">Research</a><a href="company.html">Company</a><a lang="ar" href="ar.html">العربية</a><a class="button" href="pilot.html">Request a pilot →</a></div></nav></div>
+<main id="main"><section id="research" class="night"><div class="w"><div class="eyebrow">NVIDIA Sionna Bench &nbsp; / &nbsp; SDDE-GC</div><h1>Top two at all 11 tested signal levels</h1>
+<p class="intro">SANAD calculated these ranks from NVIDIA’s published results for 24 estimators in a 3GPP urban microcell simulation at 3 km/h.</p>
+<div class="grid"><article><div class="metric">#1</div><h3>All three metrics at 10 dB</h3><p>SDDE-GC achieved the lowest channel estimation error, bit error rate and block error rate.</p></article>
+<article><div class="metric">33 of 33</div><h3>Top-two results</h3><p>Across 11 signal levels, SDDE-GC placed first 10 times, including three ties, and second 23 times.</p></article>
+<article><div class="metric">15 dB</div><h3>Two wins and a tie</h3><p>SDDE-GC ranked first for channel estimation and bit error rate and shared first for block error rate.</p></article></div>
+<details><summary>View all 33 rankings by signal level</summary>
+<table aria-label="SDDE-GC rank among 24 estimators"><thead><tr><th scope="col">Eb/N0 (dB)</th><th scope="col">NMSE</th><th scope="col">BER</th><th scope="col">BLER</th></tr></thead><tbody><tr><th scope="row">-10</th><td>#2</td><td>#2</td><td>#2</td></tr>
+<tr><th scope="row">-7.5</th><td>#2</td><td>#2</td><td>#2</td></tr>
+<tr><th scope="row">-5</th><td>#2</td><td>#2</td><td>#2</td></tr>
+<tr><th scope="row">-2.5</th><td>#2</td><td>#2</td><td>#2</td></tr>
+<tr><th scope="row">0</th><td>#2</td><td>#2</td><td>#2</td></tr>
+<tr><th scope="row">2.5</th><td>#2</td><td>#2</td><td>#2</td></tr>
+<tr><th scope="row">5</th><td>#2</td><td>#2</td><td>#2</td></tr>
+<tr><th scope="row">7.5</th><td class="win">#1</td><td>#2</td><td class="win">Tied #1</td></tr>
+<tr><th scope="row">10</th><td class="win">#1</td><td class="win">#1</td><td class="win">#1</td></tr>
+<tr><th scope="row">12.5</th><td class="win">#1</td><td>#2</td><td class="win">Tied #1</td></tr>
+<tr><th scope="row">15</th><td class="win">#1</td><td class="win">#1</td><td class="win">Tied #1</td></tr></tbody></table>
+<p class="note">NMSE measures normalized mean squared error. BER and BLER measure bit and block error rates. Lower is better. Equal minimum values share first place. Data snapshot from 21 December 2026.</p></details>
+<div class="refs"><a href="https://github.com/NVlabs/sionna-bench/blob/main/leaderboard/mimo_ofdm_chest/data.json">Benchmark data ↗︎</a><a href="https://github.com/NVlabs/sionna-bench/pull/3">Merged contribution ↗︎</a><a href="https://doi.org/10.5281/zenodo.25159554">SDDE-GC preprint ↗︎</a></div>
+</div></section>
+<section><div class="w"><div class="eyebrow">Wireless performance</div><h2>Component tests</h2><div class="pair stack">
+<article id="localization"><div class="metric">98.16%</div><h3>LOCATE 2D localization accuracy</h3><p>LOCATE identified the correct antenna in 2,721 of 2,772 urban microcell cases and 2,760 of 2,772 urban macrocell cases (99.57%). Each simulated case used 96 reports and one drifting element on a 16-antenna panel.</p>
+<p>On the four-window microcell workload, median CPU time was 12.27 ms for LOCATE and 99.60 ms for sparse OWLS. Sparse OWLS achieved 100% accuracy at 96 reports.</p>
+<div class="refs"><a href="https://github.com/majdishokri/SANAD-LOCATE-2D/blob/main/docs/heldout126/README.md">Held-out results ↗︎</a><a href="https://doi.org/10.5281/zenodo.25471880">LOCATE preprint ↗︎</a></div></article>
+<article id="gpu"><div class="metric">2.83×</div><h3>SDDE V0.1 and SDDE-GC on GPU</h3><p>In a separate NVIDIA L4 test, SDDE V0.1 ran the full evaluation 2.83 times as fast as tuned RKHS, used 45.5% less peak GPU memory and reduced mean relative estimation error by 11.19% across 11 signal levels.</p>
+<p>In a separate batch-four comparison with default RKHS-L, SDDE-GC delivered 9.77× the throughput and used 92.9% less sampled GPU board energy per realization.</p>
+<div class="refs"><a href="https://doi.org/10.5281/zenodo.25439718">V0.1 evidence ↗︎</a><a href="https://github.com/majdishokri/SANAD-Delay-Doppler-Estimator-SDDE-">GPU profiling ↗︎</a><a href="https://doi.org/10.5281/zenodo.25441340">SDDE study ↗</a><a href="https://doi.org/10.5281/zenodo.25471880">LOCATE 2D study ↗</a></div></article></div>
+<p class="note">These studies measure individual components under test conditions. Live-network recovery time and site savings depend on the deployment. Benchmark inclusion does not imply vendor certification.</p></div></section><section id="contact"><div class="w signature"><div><div class="eyebrow">Operator pilots</div><h2>Start with one radio.</h2><p>Tell us which measurements your team can access. We’ll scope a lab test and agree on recovery criteria before any network change.</p></div><div class="actions"><a class="button" href="pilot.html">Request a pilot →</a><a class="outline" href="mailto:majdi@sanadtech.dpdns.org?subject=SANAD%20technical%20demo%20request&amp;body=Please%20suggest%20a%20time%20for%20a%20technical%20demo.%0AOrganization%3A%20%0ATime%20zone%3A%20">Request a demo ↗</a></div></div></section></main><footer class="w"><span>© 2026 SANAD Technologies</span><a href="mailto:majdi@sanadtech.dpdns.org">majdi@sanadtech.dpdns.org</a><a href="qmine.html">Qmine</a><a href="company.html#privacy">Privacy</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('navigation'),mobile=matchMedia('(max-width:960px)');
+function closeNav(){menu.hidden=!mobile.matches;menu.setAttribute('aria-expanded','false');menu.textContent='Menu ☰';nav.querySelectorAll('details').forEach(x=>x.open=false)}
+closeNav();mobile.addEventListener('change',closeNav);
+menu.onclick=()=>{if(menu.getAttribute('aria-expanded')==='true')closeNav();else{menu.setAttribute('aria-expanded','true');menu.textContent='Close ×'}};
+document.addEventListener('click',e=>{if(!e.target.closest('.bar')||e.target.closest('.links a'))closeNav();else if(e.target.matches('summary'))nav.querySelectorAll('details').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){let d=nav.querySelector('details[open]');if(d){d.open=false;d.querySelector('summary').focus()}else if(menu.getAttribute('aria-expanded')==='true'){closeNav();menu.focus()}}});
+document.querySelector('.bar').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))closeNav()});
+
+
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42e040c07f6840c89b082e1c31e4d6a0"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
