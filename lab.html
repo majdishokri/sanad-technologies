@@ -39,6 +39,8 @@ function reset(){updateLink();last=null;$('download').disabled=true;$('stamp').t
 $('size').onchange=()=>{k=shape()==='4x4'?6:count()/2-1;reset()};
 
 let preset=new URLSearchParams(location.search).get('size');if(['2x2','4x4','4x8','8x8'].includes(preset)){$('size').value=preset;$('size').onchange()}
+const chosenElement=Number(new URLSearchParams(location.search).get('element'));
+if(Number.isInteger(chosenElement)&&chosenElement>=1&&chosenElement<=count())k=chosenElement-1;
 $('reset').onclick=$('mode').onchange=reset;
 function hz(v){return (v/1000).toFixed(2)+' kHz'}
 function updateLink(){

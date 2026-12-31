@@ -3,7 +3,7 @@
 <title>Self-healing AI-RAN | SANAD Technologies</title><meta name="description" content="SANAD detects antenna drift and verifies corrections on compatible arrays. Explore live simulations, benchmarks and operator pilots.">
 <link rel="canonical" href="https://sanadtech.dpdns.org/"><meta name="theme-color" content="#030c1c">
 <meta property="og:title" content="Self-healing AI-RAN | SANAD"><meta property="og:description" content="SANAD detects antenna drift and verifies corrections on compatible arrays. Explore live simulations, benchmarks and operator pilots."><meta property="og:image" content="https://sanadtech.dpdns.org/assets/orbit.webp">
-<link rel="stylesheet" href="sanad.css"><link rel="preload" as="image" href="assets/satellite.webp"><link rel="alternate" hreflang="ar" href="https://sanadtech.dpdns.org/ar.html"></head>
+<link rel="stylesheet" href="sanad.css?v=2"><link rel="preload" as="image" href="assets/satellite.webp"><link rel="alternate" hreflang="ar" href="https://sanadtech.dpdns.org/ar.html"></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a><div class="bar"><nav class="w" aria-label="Main"><a class="brand" href="./"><img src="assets/sanad.webp" alt="SANAD" width="640" height="213"></a><button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu ☰</button>
 <div class="links" id="navigation">
 <details><summary>Products</summary><div><a href="./#technology">Self-healing AI-RAN</a><a href="./#sdde">SDDE estimation</a><a href="./#locate">LOCATE 2D</a><a href="qmine.html">Qmine semantic search</a></div></details>
@@ -12,7 +12,7 @@
 <main id="main"><div class="hero"><div class="w"><div class="eyebrow">Self-healing AI-RAN · Proof of concept complete</div>
 <h1>Intelligence behind<br><span>every signal.</span></h1>
 <p>Find a drifting antenna before sending a technician. SANAD identifies the affected element, applies an approved correction and verifies recovery on compatible arrays.</p>
-<div class="actions"><a class="button" href="lab.html?size=4x4">Run live demo →</a><a class="outline" href="pilot.html">Request a pilot</a></div></div></div><div class="strip"><div class="w proof"><a href="https://www.nvidia.com/en-us/startups/"><img src="assets/inception.svg" width="190" height="82" alt="Member of NVIDIA Inception"></a><a href="research.html#research"><b dir="ltr">Top 2</b>Sionna Bench ↗<small>11 signal levels</small></a><a href="research.html#gpu"><b dir="ltr">9.77×</b>GPU throughput ↗<small>vs. RKHS-L · batch 4</small></a><a href="research.html#gpu"><b dir="ltr">92.9%</b>Less GPU board energy ↗<small>Per realization vs. RKHS-L</small></a><a href="research.html#localization"><b dir="ltr">99.57%</b>Fault localization ↗<small>Urban macro simulation</small></a></div></div><section class="night" id="lab"><div class="w duo"><div><div class="eyebrow">Interactive lab &nbsp; / &nbsp; Simulated signals</div><h2>Choose an array.<br>Trace a fault.</h2><p>Run SDDE and LOCATE 2D in your browser. Test any element with fresh simulated pilots, or explore how satellite motion shifts the received frequency.</p>
+<div class="actions"><a class="button" href="lab.html?size=4x4">Run live demo →</a><a class="outline" href="pilot.html">Request a pilot</a></div></div></div><div class="strip"><div class="w proof"><a href="https://www.nvidia.com/en-us/startups/"><img src="assets/inception.svg" width="190" height="82" alt="Member of NVIDIA Inception"></a><a href="research.html#research"><b dir="ltr">Top 2</b>Sionna Bench ↗<small>11 signal levels</small></a><a href="research.html#gpu"><b dir="ltr">9.77×</b>GPU throughput ↗<small>vs. RKHS-L · batch 4</small></a><a href="research.html#gpu"><b dir="ltr">92.9%</b>Less GPU board energy ↗<small>Per realization vs. RKHS-L</small></a><a href="research.html#localization"><b dir="ltr">99.57%</b>Fault localization ↗<small>Urban macro simulation</small></a></div></div><section class="night" id="lab"><div class="w duo"><div><div class="eyebrow">Interactive lab &nbsp; / &nbsp; Simulated signals</div><h2>Choose an array.<br>Trace a fault.</h2><p>Run SDDE and LOCATE 2D in your browser. Select an antenna on the panel, then open the simulation to test drift and recovery with fresh signals.</p>
 <div class="choices" id="geometry"><button>2 × 2</button><button aria-pressed="true">4 × 4</button><button>4 × 8</button><button>8 × 8</button></div>
 <a class="button" id="openlab" href="lab.html?size=4x4">Open simulation →</a>
 <p class="note" id="coverage" aria-live="polite"></p></div>
@@ -40,8 +40,18 @@ function choice(id,fn,initial){let list=[...el(id).children];list.forEach((b,i)=
 choice('geometry',i=>{
 let [r,c,k]=[[2,2,1],[4,4,6],[4,8,15],[8,8,31]][i],n=r*c;
 put('arrname',r+' × '+c+'  /  '+n+' elements');put('incident','Example fault · element '+(k+1));put('score','Array preview');
-el('panel').style.gridTemplateColumns='repeat('+c+',1fr)';el('panel').style.maxWidth=(c===2?200:c===4?312:380)+'px';el('panel').innerHTML=Array.from({length:n},(_,j)=>'<i class="'+(j===k?'hot':'')+'"></i>').join('');
-el('openlab').href='lab.html?size='+r+'x'+c;el('openlab').textContent='Open '+n+'-element simulation →';
+el('panel').style.gridTemplateColumns='repeat('+c+',1fr)';el('panel').style.maxWidth=(c===2?200:c===4?312:380)+'px';const panel=el('panel');panel.replaceChildren();
+function selectElement(j){
+ Array.from(panel.children).forEach((btn,i)=>{btn.setAttribute('aria-pressed',String(i===j));btn.firstElementChild.classList.toggle('hot',i===j)});
+ put('incident','Test element '+(j+1));put('score',n+' elements');
+ el('openlab').href='lab.html?size='+r+'x'+c+'&element='+(j+1);
+ el('openlab').textContent='Test antenna '+(j+1)+' in the lab →';
+}
+for(let j=0;j<n;j++){
+ const btn=document.createElement('button');btn.setAttribute('aria-label','Antenna '+(j+1));btn.append(document.createElement('i'));
+ btn.onclick=()=>selectElement(j);panel.append(btn)
+}
+selectElement(k);
 put('coverage','All '+n+' elements available. Each window uses 96 simulated reports. The first run downloads Python and NumPy.')
 },Math.max(0,['2x2','4x4','4x8','8x8'].indexOf(new URLSearchParams(location.search).get('size')||'4x4')));
 

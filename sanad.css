@@ -24,3 +24,14 @@ section{padding:clamp(50px,5.5vw,82px) 0;border-bottom:1px solid var(--line)}sec
 button:disabled{opacity:.55;cursor:default}
 @media(max-width:740px){.hero,[dir=rtl] .hero{background-image:linear-gradient(0deg,#030c1c 0,transparent 9vw,transparent 39vw,#030c1c 56vw),url('assets/satellite.webp')}}
 @media(max-width:380px){.hero .actions a{padding-inline:10px;font-size:13px}.choices{gap:6px}.choices button{font-size:14px}.proof small{font-size:12px}}
+
+.w.duo{margin-inline:auto}
+#panel button{padding:0;aspect-ratio:1;border:0;border-radius:18%;background:transparent;min-width:0}
+#panel button:hover{outline:2px solid white;outline-offset:1px}
+#panel i{display:block}
+#panel button[aria-pressed=true] i{border:2px solid #ffbf78}
+#panel button:focus-visible{outline-offset:2px}
+#panel button:active{transform:translateY(2px)}
+#panel{max-width:100%}
+#technology article{scroll-margin-top:24px}
+@media(max-width:440px){.glass{padding:12px}#panel{gap:4px;transform:none}.caption{font-size:10px;letter-spacing:0}.choices button{flex:1 1 auto}}
