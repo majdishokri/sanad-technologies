@@ -381,4 +381,6 @@ $('run').onclick=async()=>{
 };
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({source,geometry:shape(),indexing:'Zero-based in JSON, one-based in UI',...last},null,2)],{type:'application/json'}));a.download='SANAD-'+last.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 reset(); updateLink();init()
-</script></html>
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42e040c07f6840c89b082e1c31e4d6a0"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

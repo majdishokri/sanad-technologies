@@ -47,4 +47,6 @@ details{margin-top:20px;color:#bfd1e4}summary{cursor:pointer;color:white}footer{
 const v=document.querySelector('video'),buttons=document.querySelectorAll('button');
 buttons.forEach(b=>b.onclick=()=>{v.currentTime=Number(b.dataset.start);v.scrollIntoView({block:'center'});v.play().catch(()=>v.focus())});
 v.ontimeupdate=()=>buttons.forEach(b=>b.setAttribute('aria-pressed',v.currentTime>=+b.dataset.start&&v.currentTime<+b.dataset.start+8));
-</script></body></html>
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42e040c07f6840c89b082e1c31e4d6a0"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
